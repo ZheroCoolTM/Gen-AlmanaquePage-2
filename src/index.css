@@ -1,0 +1,98 @@
+@import "tailwindcss" source(".");
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Dos tintas, como un almanaque de imprenta: azul y rojo sobre papel. */
+@theme {
+  --font-sans: "Archivo Variable", Arial, sans-serif;
+  --color-ink: #1c2a6b;
+  --color-ink-deep: #131d4d;
+  --color-text: #1a1f3a;
+  --color-soft: #525b82;
+  --color-rule: #c5cce1;
+  --color-field: #7f89ad;
+  --color-red: #cf1f2b;
+  --color-desk: #e4e8f2;
+  --color-wash: #f1f3f9;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-desk);
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  button, label, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog::backdrop { background: rgb(19 29 77 / 0.55); }
+  ::selection { background: var(--color-ink); color: #fff; }
+}
+
+@utility wide { font-stretch: 118%; }
+@utility narrow { font-stretch: 78%; }
+
+@utility control {
+  width: 100%;
+  border: 1px solid var(--color-field);
+  border-radius: 3px;
+  background: #fff;
+  padding: 0.5rem 0.7rem;
+  min-height: 2.6rem;
+  &::placeholder { color: #69729a; }
+}
+
+.sheet { container-type: inline-size; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Mi almanaque: ventana para la segunda pantalla */
+.agenda {
+  --p: #fff; --t: #1a1f3a; --i: #1c2a6b; --on: #fff; --r: #cf1f2b; --l: #c5cce1; --c: #f1f3f9;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  min-height: 100dvh; padding: clamp(0.6rem, 2vw, 1.5rem);
+  background: var(--p); color: var(--t);
+}
+.agenda.ag-dark { --p: #10162f; --t: #e9ecf8; --i: #b9c5ff; --on: #10162f; --r: #ff7a80; --l: #3b4675; --c: #1b2344; color-scheme: dark; }
+.agenda h1, .agenda h2 { color: var(--i); }
+.agenda input[type="checkbox"] { accent-color: var(--i); }
+.ag-btn {
+  min-height: 2.5rem; min-width: 2.5rem; padding: 0.25rem 0.75rem; border: 1px solid var(--l); border-radius: 3px;
+  color: var(--i); font-size: 0.875rem; font-weight: 600;
+  &:hover { border-color: var(--i); }
+  &.ag-on { background: var(--i); border-color: var(--i); color: var(--on); }
+}
+.ag-panel { padding: 0.9rem; border: 1px solid var(--l); border-radius: 3px; background: var(--c); }
+.ag-input { width: 100%; padding: 0.6rem; border: 1px solid var(--i); border-radius: 3px; background: var(--p); font-size: 1rem; font-weight: 400; }
+.ag-day {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 0;
+  padding: 0.3rem 0.45rem; overflow: hidden; border-radius: 2px; background: var(--c); text-align: left;
+  &:hover { box-shadow: inset 0 0 0 1px var(--i); }
+  &:focus-visible { outline-offset: -3px; }
+}
+.ag-num { font-size: clamp(1.05rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ag-red .ag-num, .ag-redtext { color: var(--r); }
+.ag-today { box-shadow: inset 0 0 0 3px var(--i) !important; }
+.ag-tinted { color: #1a1f3a; }
+.ag-tinted .ag-num { color: #1a1f3a; }
+.ag-tinted.ag-red .ag-num { color: #a00f1b; }
+.ag-sticker { position: absolute; top: 0.25rem; right: 0.3rem; font-size: clamp(0.95rem, 2.4vw, 1.7rem); line-height: 1.1; }
+.ag-note { width: 100%; min-height: 0; margin-top: 0.15rem; overflow: hidden; font-size: clamp(0.72rem, 1.4vw, 0.95rem); line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; }
+.ag-cross {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  & path { fill: none; stroke: var(--r); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.8; }
+}
+.ag-tinted .ag-cross path { stroke: #cf1f2b; }
+.ag-small { align-items: center; justify-content: center; aspect-ratio: 1; padding: 0; background: transparent; }
+.ag-small .ag-num { font-size: 0.875rem; font-weight: 600; }
+.ag-small .ag-cross path { stroke-width: 2; }
+.ag-dot { position: absolute; bottom: 2px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.ag-month { width: 100%; padding: 0.3rem; background: var(--i); color: var(--on); font-weight: 700; border-radius: 2px; }
+.ag-shade { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; overflow-y: auto; padding: 0.75rem; background: rgb(10 15 40 / 0.6); }
+.ag-editor { display: grid; gap: 0.8rem; width: min(430px, 100%); background: var(--p); }
+.ag-color { width: 2.5rem; height: 2.5rem; border: 1px solid rgb(0 0 0 / 0.35); border-radius: 3px; color: #1a1f3a; font-weight: 700; }
